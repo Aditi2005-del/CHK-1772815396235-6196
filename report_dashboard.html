@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Report Dashboard - AI Health Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* [Keep all the CSS from previous report_dashboard.html] */
+        /* I'm keeping the CSS concise here, but use the full CSS from earlier */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: #667eea;
+            font-size: 28px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .page-header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .page-header h1 i {
+            color: #667eea;
+            margin-right: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .welcome-section i {
+            font-size: 3em;
+            opacity: 0.9;
+        }
+
+        .welcome-content h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .welcome-content p {
+            opacity: 0.95;
+            font-size: 1.1em;
+        }
+
+        /* Auto-fill Notice */
+        .auto-fill-notice {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 5px solid #4caf50;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .auto-fill-notice i {
+            font-size: 1.8em;
+            color: #4caf50;
+        }
+
+        .auto-fill-notice p {
+            color: #2e7d32;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        /* User Data Cards */
+        .user-data-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .section-title i {
+            color: #667eea;
+        }
+
+        .data-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .data-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .data-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .data-card i {
+            font-size: 2em;
+            color: #667eea;
+        }
+
+        .data-card-content h4 {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .data-card-content p {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            margin: 40px 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-bottom-color: #667eea;
+            box-shadow: 0 10px 20px rgba(102,126,234,0.1);
+        }
+
+        .tip-card i {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .tip-card h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .tip-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .generate-btn {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .download-btn {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(76,175,80,0.3);
+        }
+
+        .download-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(76,175,80,0.4);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Report Display */
+        .report-display {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #e0e0e0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .report-header h2 {
+            font-size: 1.5em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .report-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Health Score Circle */
+        .score-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .health-score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .health-score-circle::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .score-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 42px;
+            font-weight: 700;
+            display: block;
+            color: #333;
+        }
+
+        .score-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .health-status {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        /* Messages */
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #4caf50;
+            animation: slideIn 0.5s ease;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #f44336;
+            animation: slideIn 0.5s ease;
+        }
+
+        /* Hidden Class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Chatbot Widget */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chatbot-widget:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .chatbot-widget i {
+            font-size: 1.3em;
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .welcome-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthAI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/disease-prediction">Risk Prediction</a></li>
+                <li><a href="/symptom-checker">Symptom Checker</a></li>
+                <li><a href="/chatbot">AI Chatbot</a></li>
+                <li><a href="/report-dashboard" class="active">Report Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-chart-pie"></i> Health Report Dashboard</h1>
+            <p>Your personalized health dashboard with AI-powered insights</p>
+        </div>
+
+        <!-- Main Dashboard Container -->
+        <div class="dashboard-container">
+            <!-- Message Container -->
+            <div id="messageContainer"></div>
+
+            <!-- Welcome Section (Dynamic) -->
+            <div class="welcome-section" id="welcomeSection">
+                <i class="fas fa-user-circle"></i>
+                <div class="welcome-content">
+                    <h2 id="welcomeName">Welcome, Guest!</h2>
+                    <p id="welcomeMessage">Complete a risk assessment first to see your personalized dashboard</p>
+                </div>
+            </div>
+
+            <!-- Auto-fill Notice -->
+            <div id="autoFillNotice" class="auto-fill-notice hidden">
+                <i class="fas fa-check-circle"></i>
+                <p>Your health data has been loaded from your risk assessment!</p>
+            </div>
+
+            <!-- User Health Data Cards -->
+            <div class="user-data-section">
+                <div class="section-title">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Your Health Metrics</span>
+                </div>
+                <div class="data-cards" id="healthMetrics">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Personalized Tips Section -->
+            <div class="tips-section">
+                <div class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Personalized Health Tips For You</span>
+                </div>
+                <div class="tips-grid" id="tipsGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="generate-btn" id="generateReportBtn">
+                    <i class="fas fa-file-medical-alt"></i> Generate Full Report
+                </button>
+                <button class="download-btn" id="downloadReportBtn" disabled>
+                    <i class="fas fa-download"></i> Download Report PDF
+                </button>
+            </div>
+
+            <!-- Report Display (Initially Hidden) -->
+            <div id="reportDisplay" class="report-display hidden">
+                <div class="report-header">
+                    <h2><i class="fas fa-file-medical"></i> Your Complete Health Report</h2>
+                    <span class="report-date" id="reportDate"></span>
+                </div>
+
+                <!-- Health Score -->
+                <div class="score-container">
+                    <div class="health-score-circle" id="scoreCircle">
+                        <div class="score-inner">
+                            <span class="score-number" id="healthScore">0</span>
+                            <span class="score-label">Health Score</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="health-status" id="healthStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" onclick="window.location.href='/chatbot'">
+        <i class="fas fa-comment-dots"></i>
+        <span>Chat with AI</span>
+    </div>
+
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loaded');
+            
+            // Load user data and generate tips
+            loadUserData();
+            
+            // Generate report button handler
+            document.getElementById('generateReportBtn').addEventListener('click', generateReport);
+            
+            // Download button handler
+            document.getElementById('downloadReportBtn').addEventListener('click', downloadReport);
+        });
+
+        // Load user data from localStorage
+        function loadUserData() {
+            try {
+                const savedData = localStorage.getItem('healthUserData');
+                console.log('Raw localStorage data:', savedData);
+                
+                if (savedData) {
+                    const userData = JSON.parse(savedData);
+                    console.log('Parsed user data:', userData);
+                    
+                    // Update welcome section
+                    document.getElementById('welcomeName').textContent = `Welcome, ${userData.name || 'Guest'}!`;
+                    document.getElementById('welcomeMessage').textContent = 
+                        `Here's your personalized health dashboard based on your risk assessment.`;
+                    
+                    // Show auto-fill notice
+                    document.getElementById('autoFillNotice').classList.remove('hidden');
+                    
+                    // Display health metrics
+                    displayHealthMetrics(userData);
+                    
+                    // Generate personalized tips
+                    generatePersonalizedTips(userData);
+                    
+                    showMessage('Your health data has been loaded successfully!', 'success');
+                } else {
+                    console.log('No data found in localStorage');
+                    document.getElementById('welcomeMessage').textContent = 
+                        'Please complete a risk assessment first to see your personalized dashboard.';
+                    
+                    // Show empty state
+                    displayEmptyState();
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showMessage('Error loading your health data.', 'error');
+            }
+        }
+
+        // Display health metrics
+        function displayHealthMetrics(data) {
+            const metricsContainer = document.getElementById('healthMetrics');
+            metricsContainer.innerHTML = '';
+            
+            const metrics = [
+                { icon: 'fa-user', label: 'Name', value: data.name || 'Not provided' },
+                { icon: 'fa-calendar', label: 'Age', value: data.age || 'Not provided' },
+                { icon: 'fa-venus-mars', label: 'Gender', value: data.gender || 'Not provided' },
+                { icon: 'fa-heart', label: 'Blood Pressure', value: data.blood_pressure || 'Not provided' },
+                { icon: 'fa-flask', label: 'Cholesterol', value: data.cholesterol || 'Not provided' },
+                { icon: 'fa-tint', label: 'Blood Sugar', value: data.blood_sugar || 'Not provided' },
+                { icon: 'fa-heartbeat', label: 'Heart Rate', value: data.heart_rate || 'Not provided' },
+                { icon: 'fa-weight', label: 'BMI', value: data.bmi || 'Not provided' }
+            ];
+            
+            metrics.forEach(metric => {
+                const card = document.createElement('div');
+                card.className = 'data-card';
+                card.innerHTML = `
+                    <i class="fas ${metric.icon}"></i>
+                    <div class="data-card-content">
+                        <h4>${metric.label}</h4>
+                        <p>${metric.value}</p>
+                    </div>
+                `;
+                metricsContainer.appendChild(card);
+            });
+        }
+
+        // Display empty state
+        function displayEmptyState() {
+            const metricsContainer = document.getElementById('healthMetrics');
+            metricsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 8; i++) {
+                const card = document.createElement('div');
+                card.className = 'data-card';
+                card.innerHTML = `
+                    <i class="fas fa-question-circle"></i>
+                    <div class="data-card-content">
+                        <h4>No Data</h4>
+                        <p>---</p>
+                    </div>
+                `;
+                metricsContainer.appendChild(card);
+            }
+            
+            // Show general tips
+            displayGeneralTips();
+        }
+
+        // Generate personalized tips
+        function generatePersonalizedTips(data) {
+            const tipsGrid = document.getElementById('tipsGrid');
+            tipsGrid.innerHTML = '';
+            
+            const tips = [];
+            
+            // Age-based tips
+            const age = parseInt(data.age);
+            if (age > 60) {
+                tips.push({
+                    icon: 'fa-calendar-check',
+                    title: 'Senior Health',
+                    tip: 'Regular health check-ups every 6 months are essential. Consider bone density scans and eye examinations.'
+                });
+            } else if (age > 40) {
+                tips.push({
+                    icon: 'fa-calendar-alt',
+                    title: 'Midlife Wellness',
+                    tip: 'Annual health screenings are recommended. Focus on maintaining healthy blood pressure and cholesterol levels.'
+                });
+            }
+            
+            // Blood pressure tips
+            const bp = parseInt(data.blood_pressure);
+            if (bp > 140) {
+                tips.push({
+                    icon: 'fa-heart',
+                    title: 'High Blood Pressure',
+                    tip: 'Your blood pressure is elevated. Reduce sodium intake, exercise regularly, and consider stress management techniques.'
+                });
+            } else if (bp > 120) {
+                tips.push({
+                    icon: 'fa-heart',
+                    title: 'Blood Pressure Monitor',
+                    tip: 'Your blood pressure is slightly elevated. Monitor regularly and maintain a healthy lifestyle.'
+                });
+            }
+            
+            // Cholesterol tips
+            const chol = parseInt(data.cholesterol);
+            if (chol > 240) {
+                tips.push({
+                    icon: 'fa-flask',
+                    title: 'High Cholesterol',
+                    tip: 'Your cholesterol is high. Focus on a low-fat diet, increase fiber intake, and exercise regularly.'
+                });
+            } else if (chol > 200) {
+                tips.push({
+                    icon: 'fa-flask',
+                    title: 'Borderline Cholesterol',
+                    tip: 'Your cholesterol is borderline. Reduce saturated fats and include more omega-3 fatty acids in your diet.'
+                });
+            }
+            
+            // Blood sugar tips
+            const sugar = parseInt(data.blood_sugar);
+            if (sugar > 126) {
+                tips.push({
+                    icon: 'fa-tint',
+                    title: 'High Blood Sugar',
+                    tip: 'Your blood sugar indicates diabetes risk. Consult a doctor, reduce sugar intake, and exercise regularly.'
+                });
+            } else if (sugar > 100) {
+                tips.push({
+                    icon: 'fa-tint',
+                    title: 'Prediabetes Alert',
+                    tip: 'Your blood sugar is in prediabetic range. Limit carbs, avoid sugary drinks, and increase physical activity.'
+                });
+            }
+            
+            // BMI tips
+            const bmi = parseFloat(data.bmi);
+            if (bmi > 30) {
+                tips.push({
+                    icon: 'fa-weight',
+                    title: 'Weight Management',
+                    tip: 'Your BMI indicates obesity. Consider a structured weight loss program with diet and exercise.'
+                });
+            } else if (bmi > 25) {
+                tips.push({
+                    icon: 'fa-weight',
+                    title: 'Weight Watch',
+                    tip: 'You are in the overweight range. Aim for gradual weight loss through portion control and regular exercise.'
+                });
+            } else if (bmi < 18.5) {
+                tips.push({
+                    icon: 'fa-weight',
+                    title: 'Underweight',
+                    tip: 'You are underweight. Focus on nutrient-dense foods and strength training to build healthy mass.'
+                });
+            }
+            
+            // Always add general wellness tips
+            tips.push({
+                icon: 'fa-bed',
+                title: 'Sleep Health',
+                tip: 'Aim for 7-9 hours of quality sleep each night. Good sleep improves overall health and immunity.'
+            });
+            
+            tips.push({
+                icon: 'fa-dumbbell',
+                title: 'Exercise Routine',
+                tip: 'Get at least 150 minutes of moderate exercise per week. Include both cardio and strength training.'
+            });
+            
+            tips.push({
+                icon: 'fa-water',
+                title: 'Hydration',
+                tip: 'Drink 8-10 glasses of water daily. Proper hydration supports all body functions.'
+            });
+            
+            // Display tips
+            tips.forEach(tip => {
+                const card = document.createElement('div');
+                card.className = 'tip-card';
+                card.innerHTML = `
+                    <i class="fas ${tip.icon}"></i>
+                    <h3>${tip.title}</h3>
+                    <p>${tip.tip}</p>
+                `;
+                tipsGrid.appendChild(card);
+            });
+        }
+
+        // Display general tips
+        function displayGeneralTips() {
+            const tipsGrid = document.getElementById('tipsGrid');
+            tipsGrid.innerHTML = '';
+            
+            const generalTips = [
+                {
+                    icon: 'fa-heart',
+                    title: 'Heart Health',
+                    tip: 'Maintain healthy blood pressure through regular exercise and a balanced diet low in sodium.'
+                },
+                {
+                    icon: 'fa-apple-alt',
+                    title: 'Balanced Nutrition',
+                    tip: 'Eat a variety of fruits, vegetables, whole grains, and lean proteins for optimal health.'
+                },
+                {
+                    icon: 'fa-dumbbell',
+                    title: 'Stay Active',
+                    tip: 'Aim for at least 30 minutes of moderate exercise most days of the week.'
+                },
+                {
+                    icon: 'fa-bed',
+                    title: 'Quality Sleep',
+                    tip: 'Get 7-9 hours of sleep per night to support immune function and mental health.'
+                }
+            ];
+            
+            generalTips.forEach(tip => {
+                const card = document.createElement('div');
+                card.className = 'tip-card';
+                card.innerHTML = `
+                    <i class="fas ${tip.icon}"></i>
+                    <h3>${tip.title}</h3>
+                    <p>${tip.tip}</p>
+                `;
+                tipsGrid.appendChild(card);
+            });
+        }
+
+        // Generate report
+        async function generateReport() {
+            const savedData = localStorage.getItem('healthUserData');
+            
+            if (!savedData) {
+                showMessage('Please complete a risk assessment first!', 'error');
+                return;
+            }
+            
+            const userData = JSON.parse(savedData);
+            const generateBtn = document.getElementById('generateReportBtn');
+            const originalText = generateBtn.innerHTML;
+            
+            generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            generateBtn.disabled = true;
+            
+            try {
+                console.log('Sending data to /generate-report:', userData);
+                
+                const response = await fetch('/generate-report', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await response.json();
+                console.log('Generate report response:', data);
+                
+                if (data.success) {
+                    displayReport(data.report);
+                    document.getElementById('downloadReportBtn').disabled = false;
+                    showMessage('Report generated successfully!', 'success');
+                } else {
+                    showMessage('Error generating report: ' + (data.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('Network error. Please try again.', 'error');
+            } finally {
+                generateBtn.innerHTML = originalText;
+                generateBtn.disabled = false;
+            }
+        }
+
+        // Display report
+        function displayReport(report) {
+            const reportDisplay = document.getElementById('reportDisplay');
+            reportDisplay.classList.remove('hidden');
+            
+            document.getElementById('reportDate').textContent = `Generated: ${report.generated_date}`;
+            
+            const score = report.health_score;
+            const degrees = (score / 100) * 360;
+            document.getElementById('scoreCircle').style.background = `conic-gradient(${report.status_color} 0deg ${degrees}deg, #e0e0e0 ${degrees}deg 360deg)`;
+            document.getElementById('healthScore').textContent = score;
+            document.getElementById('healthStatus').innerHTML = `<i class="fas fa-heart" style="color: ${report.status_color}"></i> Health Status: ${report.health_status}`;
+            
+            window.currentReport = report;
+            
+            // Scroll to report
+            reportDisplay.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Download report
+        async function downloadReport() {
+            if (!window.currentReport) {
+                showMessage('Please generate a report first', 'error');
+                return;
+            }
+            
+            const downloadBtn = document.getElementById('downloadReportBtn');
+            const originalText = downloadBtn.innerHTML;
+            
+            downloadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+            downloadBtn.disabled = true;
+            
+            try {
+                console.log('Downloading report:', window.currentReport);
+                
+                const response = await fetch('/download-report', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(window.currentReport)
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `health_report_${new Date().toISOString().slice(0,10)}.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(url);
+                    showMessage('Report downloaded successfully!', 'success');
+                } else {
+                    const errorText = await response.text();
+                    console.error('Download failed:', errorText);
+                    showMessage('Download failed', 'error');
+                }
+            } catch (error) {
+                console.error('Download error:', error);
+                showMessage('Error downloading report', 'error');
+            } finally {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }
+        }
+
+        // Show message
+        function showMessage(text, type) {
+            const container = document.getElementById('messageContainer');
+            const div = document.createElement('div');
+            div.className = type === 'success' ? 'success-message' : 'error-message';
+            div.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${text}`;
+            container.innerHTML = '';
+            container.appendChild(div);
+            
+            setTimeout(() => {
+                if (div.parentNode) {
+                    div.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - HealthAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo i {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #667eea;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .page-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .page-header h1 i {
+            color: #667eea;
+            margin-right: 15px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Symptom Checker Container */
+        .symptom-checker-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Symptom Selection Panel */
+        .symptom-selection {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        .symptom-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+
+        .symptom-item:hover {
+            transform: translateY(-2px);
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.2);
+        }
+
+        .symptom-item.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .symptom-item i {
+            color: #667eea;
+            font-size: 12px;
+        }
+
+        .symptom-item.selected i {
+            color: white;
+        }
+
+        /* Selected Symptoms */
+        .selected-symptoms {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .selected-symptoms h3 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .selected-symptoms h3 span {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .selected-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 40px;
+        }
+
+        .selected-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .selected-tag i {
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        .selected-tag i:hover {
+            opacity: 1;
+        }
+
+        /* Check Button */
+        .check-symptoms-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .check-symptoms-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+
+        .check-symptoms-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results Panel */
+        .symptom-results {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .symptom-results h2 {
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Disease Cards */
+        .disease-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .disease-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .disease-header h3 {
+            font-size: 1.3em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .confidence-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .match-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .match-tag {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            color: #333;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-list, .diet-list {
+            list-style: none;
+        }
+
+        .tips-list li, .diet-list li {
+            padding: 8px 12px;
+            margin-bottom: 5px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            border-left: 3px solid #667eea;
+        }
+
+        .medicines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .medicine-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-decoration: none;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            display: block;
+            position: relative;
+            text-align: center;
+        }
+
+        .medicine-item:hover {
+            transform: translateY(-3px);
+            border-color: #667eea;
+            box-shadow: 0 10px 20px rgba(102,126,234,0.2);
+        }
+
+        .medicine-item i {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .medicine-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .medicine-price {
+            color: #28a745;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .tooltip-text {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .medicine-item:hover .tooltip-text {
+            opacity: 1;
+            top: -25px;
+        }
+
+        .disclaimer {
+            margin-top: 20px;
+            padding: 12px;
+            background: #fff3e0;
+            border-radius: 8px;
+            color: #e65100;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading i {
+            font-size: 2.5em;
+            color: #667eea;
+            animation: spin 1s linear infinite;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .no-results i {
+            font-size: 3em;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Chatbot Widget */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chatbot-widget:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .symptom-checker-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthAI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/disease-prediction">Risk Prediction</a></li>
+                <li><a href="/symptom-checker" class="active">Symptom Checker</a></li>
+                <li><a href="/chatbot">AI Chatbot</a></li>
+                <li><a href="/report-dashboard">Report Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="fas fa-stethoscope"></i> AI Symptom Checker</h1>
+            <p>Select your symptoms to identify potential conditions</p>
+        </div>
+
+        <!-- Main Container -->
+        <div class="symptom-checker-container">
+            <!-- Left Panel - Symptom Selection -->
+            <div class="symptom-selection">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="symptomSearch" placeholder="Search symptoms...">
+                </div>
+                
+                <div class="symptoms-grid" id="symptomsGrid">
+                    {% if symptoms %}
+                        {% for symptom in symptoms %}
+                        <div class="symptom-item" data-symptom="{{ symptom }}">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>{{ symptom }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="grid-column: 1/-1; text-align: center; padding: 20px; color: #999;">
+                            <i class="fas fa-exclamation-circle"></i> No symptoms available
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="selected-symptoms">
+                    <h3>
+                        <i class="fas fa-check-circle"></i> Selected Symptoms
+                        <span id="selectedCount">0</span>
+                    </h3>
+                    <div class="selected-tags" id="selectedTags">
+                        <div class="no-symptoms" style="color: #999; font-style: italic; padding: 10px;">No symptoms selected</div>
+                    </div>
+                </div>
+
+                <button class="check-symptoms-btn" id="checkSymptomsBtn" disabled>
+                    <i class="fas fa-search"></i>
+                    Check Symptoms
+                </button>
+            </div>
+
+            <!-- Right Panel - Results -->
+            <div class="symptom-results" id="symptomResults" style="display: none;">
+                <h2><i class="fas fa-clipboard-list"></i> Possible Conditions</h2>
+                <div id="resultsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" onclick="window.location.href='/chatbot'">
+        <i class="fas fa-comment-dots"></i>
+        <span>Chat with AI</span>
+    </div>
+
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get DOM elements
+            const symptomItems = document.querySelectorAll('.symptom-item');
+            const searchInput = document.getElementById('symptomSearch');
+            const selectedTags = document.getElementById('selectedTags');
+            const selectedCount = document.getElementById('selectedCount');
+            const checkBtn = document.getElementById('checkSymptomsBtn');
+            const symptomResults = document.getElementById('symptomResults');
+            const resultsList = document.getElementById('resultsList');
+
+            // State
+            let selectedSymptoms = new Set();
+
+            // Check if elements exist
+            if (!symptomItems.length) {
+                console.error('No symptom items found');
+                return;
+            }
+
+            // Symptom click handler
+            symptomItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const symptom = this.dataset.symptom;
+                    
+                    if (selectedSymptoms.has(symptom)) {
+                        selectedSymptoms.delete(symptom);
+                        this.classList.remove('selected');
+                    } else {
+                        selectedSymptoms.add(symptom);
+                        this.classList.add('selected');
+                        
+                        // Add animation
+                        this.style.animation = 'pulse 0.3s ease';
+                        setTimeout(() => {
+                            this.style.animation = '';
+                        }, 300);
+                    }
+                    
+                    updateSelectedUI();
+                });
+            });
+
+            // Search functionality
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase().trim();
+                    
+                    symptomItems.forEach(item => {
+                        const symptom = item.dataset.symptom.toLowerCase();
+                        if (symptom.includes(searchTerm)) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            // Update selected symptoms UI
+            function updateSelectedUI() {
+                // Clear current tags
+                selectedTags.innerHTML = '';
+                
+                if (selectedSymptoms.size === 0) {
+                    selectedTags.innerHTML = '<div style="color: #999; font-style: italic; padding: 10px;">No symptoms selected</div>';
+                } else {
+                    selectedSymptoms.forEach(symptom => {
+                        const tag = document.createElement('span');
+                        tag.className = 'selected-tag';
+                        tag.innerHTML = `${symptom} <i class="fas fa-times" onclick="removeSymptom('${symptom}')"></i>`;
+                        selectedTags.appendChild(tag);
+                    });
+                }
+                
+                // Update count and button state
+                selectedCount.textContent = selectedSymptoms.size;
+                checkBtn.disabled = selectedSymptoms.size === 0;
+            }
+
+            // Global remove function
+            window.removeSymptom = function(symptom) {
+                selectedSymptoms.delete(symptom);
+                
+                symptomItems.forEach(item => {
+                    if (item.dataset.symptom === symptom) {
+                        item.classList.remove('selected');
+                    }
+                });
+                
+                updateSelectedUI();
+            };
+
+            // Check symptoms button click
+            checkBtn.addEventListener('click', async function() {
+                // Show loading
+                resultsList.innerHTML = `
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p style="margin-top: 15px;">Analyzing your symptoms...</p>
+                    </div>
+                `;
+                symptomResults.style.display = 'block';
+
+                // Get symptoms array
+                const symptoms = Array.from(selectedSymptoms);
+
+                try {
+                    const response = await fetch('/check-symptoms', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ symptoms: symptoms })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success && data.matches && data.matches.length > 0) {
+                        displayResults(data.matches);
+                    } else {
+                        resultsList.innerHTML = `
+                            <div class="no-results">
+                                <i class="fas fa-frown"></i>
+                                <h3>No Matching Conditions Found</h3>
+                                <p style="color: #999; margin-top: 10px;">Please consult a doctor for proper diagnosis.</p>
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    resultsList.innerHTML = `
+                        <div class="no-results">
+                            <i class="fas fa-exclamation-triangle" style="color: #f44336;"></i>
+                            <h3>Error</h3>
+                            <p style="color: #999;">Please try again.</p>
+                        </div>
+                    `;
+                }
+            });
+
+            // Display results
+            function displayResults(matches) {
+                let html = '';
+
+                matches.forEach((match, index) => {
+                    // Determine confidence color
+                    let confidenceColor = '#4caf50';
+                    let confidenceText = 'Low Match';
+                    
+                    if (match.confidence > 70) {
+                        confidenceColor = '#f44336';
+                        confidenceText = 'High Match';
+                    } else if (match.confidence > 40) {
+                        confidenceColor = '#ff9800';
+                        confidenceText = 'Moderate Match';
+                    }
+
+                    // Matched symptoms
+                    const matchedHtml = match.matched_symptoms ? match.matched_symptoms.map(s => 
+                        `<span class="match-tag"><i class="fas fa-check"></i> ${s}</span>`
+                    ).join('') : '';
+
+                    // Tips
+                    const tipsHtml = match.prevention ? match.prevention.map(tip => 
+                        `<li><i class="fas fa-shield-alt"></i> ${tip}</li>`
+                    ).join('') : '<li>No tips available</li>';
+
+                    // Diet
+                    const dietHtml = match.diet ? match.diet.map(item => 
+                        `<li><i class="fas fa-utensils"></i> ${item}</li>`
+                    ).join('') : '<li>No diet plan available</li>';
+
+                    // Medicines
+                    const medicinesHtml = match.medicines ? match.medicines.map(med => 
+                        `<a href="${med.link || '#'}" target="_blank" class="medicine-item">
+                            <div class="tooltip-text"><i class="fas fa-external-link-alt"></i> Click to Buy</div>
+                            <i class="fas fa-capsules"></i>
+                            <div class="medicine-name">${med.name || 'Medicine'}</div>
+                            <div class="medicine-price">${med.price || 'Price on request'}</div>
+                        </a>`
+                    ).join('') : '<p>No medicines recommended</p>';
+
+                    html += `
+                        <div class="disease-card">
+                            <div class="disease-header">
+                                <h3><i class="fas fa-virus"></i> ${match.disease || 'Unknown'}</h3>
+                                <span class="confidence-badge" style="background: ${confidenceColor}">
+                                    <i class="fas fa-chart-line"></i> ${match.confidence || 0}% ${confidenceText}
+                                </span>
+                            </div>
+                            
+                            ${matchedHtml ? `
+                                <div style="margin-bottom: 15px;">
+                                    <strong>Matched Symptoms:</strong>
+                                    <div class="match-tags">${matchedHtml}</div>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="section-title"><i class="fas fa-shield-alt"></i> Prevention Tips</div>
+                            <ul class="tips-list">${tipsHtml}</ul>
+                            
+                            <div class="section-title"><i class="fas fa-utensils"></i> Diet Plan</div>
+                            <ul class="diet-list">${dietHtml}</ul>
+                            
+                            <div class="section-title"><i class="fas fa-pills"></i> Recommended Medicines</div>
+                            <div class="medicines-grid">${medicinesHtml}</div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div class="disclaimer">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>Medical Disclaimer:</strong> This information is for educational purposes only. Please consult a healthcare professional.
+                        </div>
+                    </div>
+                `;
+
+                resultsList.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized AI Health Assistant</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HealthAI</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/disease-prediction">Risk Prediction</a></li>
+                <li><a href="/symptom-checker">Symptom Checker</a></li>
+                <li><a href="/chatbot">AI Chatbot</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-heading">
+                    <span class="gradient-text">Personalized AI</span>
+                    <br>Health Assistant
+                </h1>
+                <p class="hero-description">
+                    Your intelligent companion for proactive health management. 
+                    Predict risks, check symptoms, and get personalized recommendations 
+                    powered by advanced AI.
+                </p>
+                <a href="/disease-prediction" class="cta-button">
+                    <i class="fas fa-stethoscope"></i>
+                    Find Disease
+                </a>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>24/7 AI Support</h3>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Real-time Analysis</h3>
+                </div>
+                <div class="floating-card">
+                    <i class="fas fa-pills"></i>
+                    <h3>Medicine Recommendations</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="feature-card">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Disease Risk Prediction</h3>
+                <p>Advanced ML algorithms predict your health risks with high accuracy</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-search"></i>
+                <h3>Symptom Checker</h3>
+                <p>Identify potential conditions based on your symptoms</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Personalized Diet Plans</h3>
+                <p>Get customized nutrition recommendations for your health goals</p>
+            </div>
+        </div>
+
+        <div class="quote-section">
+            <i class="fas fa-quote-left"></i>
+            <p class="quote">{{ quote }}</p>
+        </div>
+    </div>
+
+    <div class="chatbot-widget" onclick="window.location.href='/chatbot'">
+        <i class="fas fa-comment-dots"></i>
+        <span>Chat with AI</span>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
