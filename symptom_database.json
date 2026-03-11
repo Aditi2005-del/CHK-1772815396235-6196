@@ -1,0 +1,779 @@
+{
+  "Common Cold": {
+    "symptoms": [
+      "cough",
+      "sneezing",
+      "runny nose",
+      "sore throat",
+      "mild fever",
+      "fatigue",
+      "headache",
+      "congestion"
+    ],
+    "tips": [
+      "Get plenty of rest and sleep (7-8 hours)",
+      "Stay hydrated with warm fluids like herbal tea",
+      "Use a humidifier to ease congestion",
+      "Gargle with warm salt water for sore throat",
+      "Avoid smoking and secondhand smoke",
+      "Wash hands frequently to prevent spread"
+    ],
+    "diet": [
+      "Warm chicken soup - helps reduce inflammation",
+      "Honey with warm water - soothes throat",
+      "Ginger tea - boosts immunity",
+      "Citrus fruits (oranges, lemons) - vitamin C",
+      "Garlic - natural antibiotic properties",
+      "Warm turmeric milk - anti-inflammatory"
+    ],
+    "medicines": [
+      {
+        "name": "Paracetamol (500mg)",
+        "link": "https://www.1mg.com/drugs/paracetamol-391",
+        "price": "\u20b930"
+      },
+      {
+        "name": "Cetirizine (10mg)",
+        "link": "https://www.1mg.com/drugs/cetirizine-105",
+        "price": "\u20b925"
+      },
+      {
+        "name": "Vitamin C tablets",
+        "link": "https://www.1mg.com/drugs/vitamin-c-1201",
+        "price": "\u20b9150"
+      },
+      {
+        "name": "Nasal spray",
+        "link": "https://www.1mg.com/drugs/oxymetazoline-5402",
+        "price": "\u20b985"
+      }
+    ]
+  },
+  "Influenza (Flu)": {
+    "symptoms": [
+      "high fever",
+      "body aches",
+      "fatigue",
+      "dry cough",
+      "headache",
+      "chills",
+      "loss of appetite",
+      "weakness"
+    ],
+    "tips": [
+      "Complete bed rest for 3-5 days",
+      "Isolate to prevent spreading to others",
+      "Take lukewarm baths to reduce fever",
+      "Use blankets during chills",
+      "Monitor temperature every 4 hours",
+      "Get annual flu vaccination"
+    ],
+    "diet": [
+      "Protein-rich foods for recovery (eggs, lean meat)",
+      "Warm oatmeal with honey for energy",
+      "Vegetable broths and soups for hydration",
+      "Bananas for potassium and easy digestion",
+      "Herbal teas with turmeric and ginger",
+      "Coconut water for electrolytes"
+    ],
+    "medicines": [
+      {
+        "name": "Oseltamivir (Tamiflu)",
+        "link": "https://www.1mg.com/drugs/oseltamivir-10592",
+        "price": "\u20b9450"
+      },
+      {
+        "name": "Ibuprofen (400mg)",
+        "link": "https://www.1mg.com/drugs/ibuprofen-392",
+        "price": "\u20b935"
+      },
+      {
+        "name": "Cough syrup",
+        "link": "https://www.1mg.com/drugs/ascoril-3601",
+        "price": "\u20b995"
+      },
+      {
+        "name": "Multivitamin tablets",
+        "link": "https://www.1mg.com/drugs/supradyn-6723",
+        "price": "\u20b9220"
+      }
+    ]
+  },
+  "Hypertension": {
+    "symptoms": [
+      "headache",
+      "dizziness",
+      "blurred vision",
+      "chest pain",
+      "shortness of breath",
+      "nosebleeds",
+      "anxiety",
+      "palpitations"
+    ],
+    "tips": [
+      "Monitor blood pressure daily at same time",
+      "Reduce sodium intake to less than 1500mg/day",
+      "Practice deep breathing exercises for 10 minutes daily",
+      "Walk for 30 minutes at least 5 days a week",
+      "Avoid caffeine and alcohol completely",
+      "Maintain healthy weight and stress levels",
+      "Quit smoking if applicable"
+    ],
+    "diet": [
+      "DASH diet - plenty of fruits and vegetables",
+      "Low-fat dairy products like yogurt",
+      "Whole grains like oats, quinoa, brown rice",
+      "Potassium-rich foods (bananas, sweet potatoes)",
+      "Leafy greens like spinach and kale",
+      "Beans and legumes for fiber",
+      "Nuts and seeds in moderation"
+    ],
+    "medicines": [
+      {
+        "name": "Amlodipine (5mg)",
+        "link": "https://www.1mg.com/drugs/amlodipine-99",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Losartan (50mg)",
+        "link": "https://www.1mg.com/drugs/losartan-1008",
+        "price": "\u20b965"
+      },
+      {
+        "name": "Metoprolol (25mg)",
+        "link": "https://www.1mg.com/drugs/metoprolol-1041",
+        "price": "\u20b955"
+      },
+      {
+        "name": "Hydrochlorothiazide",
+        "link": "https://www.1mg.com/drugs/hydrochlorothiazide-867",
+        "price": "\u20b940"
+      }
+    ]
+  },
+  "Type 2 Diabetes": {
+    "symptoms": [
+      "frequent urination",
+      "excessive thirst",
+      "fatigue",
+      "blurred vision",
+      "slow healing",
+      "tingling feet",
+      "hunger",
+      "weight loss"
+    ],
+    "tips": [
+      "Monitor blood sugar at least 4 times daily",
+      "Exercise after meals to lower glucose levels",
+      "Check feet daily for cuts or wounds",
+      "Take medications exactly as prescribed",
+      "Stay hydrated with water only",
+      "Regular eye and kidney checkups",
+      "Wear medical ID bracelet"
+    ],
+    "diet": [
+      "Low glycemic index foods (whole grains)",
+      "High fiber vegetables (broccoli, spinach)",
+      "Lean proteins like chicken and fish",
+      "Healthy fats from nuts and avocados",
+      "Avoid sugary drinks and processed foods",
+      "Eat small, frequent meals",
+      "Include cinnamon in diet"
+    ],
+    "medicines": [
+      {
+        "name": "Metformin (500mg)",
+        "link": "https://www.1mg.com/drugs/metformin-1049",
+        "price": "\u20b935"
+      },
+      {
+        "name": "Glimepiride (1mg)",
+        "link": "https://www.1mg.com/drugs/glimepiride-709",
+        "price": "\u20b950"
+      },
+      {
+        "name": "Insulin pen",
+        "link": "https://www.1mg.com/drugs/insulin-928",
+        "price": "\u20b9650"
+      },
+      {
+        "name": "Glucometer",
+        "link": "https://www.1mg.com/drugs/glucometer-5401",
+        "price": "\u20b91200"
+      }
+    ]
+  },
+  "Migraine": {
+    "symptoms": [
+      "severe headache",
+      "nausea",
+      "light sensitivity",
+      "sound sensitivity",
+      "vomiting",
+      "visual aura",
+      "throbbing pain",
+      "dizziness"
+    ],
+    "tips": [
+      "Rest in a dark, quiet room during attacks",
+      "Apply cold compress to forehead and neck",
+      "Identify and avoid trigger foods",
+      "Maintain regular sleep schedule (7-8 hours)",
+      "Practice relaxation techniques like meditation",
+      "Keep a headache diary to track patterns",
+      "Avoid skipping meals"
+    ],
+    "diet": [
+      "Magnesium-rich foods (spinach, almonds)",
+      "Avoid aged cheeses and processed meats",
+      "Regular meals to prevent hunger triggers",
+      "Caffeine in moderation (green tea)",
+      "Stay hydrated with water throughout day",
+      "Foods rich in omega-3 (salmon, walnuts)",
+      "Fresh fruits and vegetables"
+    ],
+    "medicines": [
+      {
+        "name": "Sumatriptan (50mg)",
+        "link": "https://www.1mg.com/drugs/sumatriptan-1672",
+        "price": "\u20b9180"
+      },
+      {
+        "name": "Naproxen (250mg)",
+        "link": "https://www.1mg.com/drugs/naproxen-1175",
+        "price": "\u20b965"
+      },
+      {
+        "name": "Propranolol (40mg)",
+        "link": "https://www.1mg.com/drugs/propranolol-1376",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Anti-nausea tablets",
+        "link": "https://www.1mg.com/drugs/ondansetron-1189",
+        "price": "\u20b955"
+      }
+    ]
+  },
+  "Asthma": {
+    "symptoms": [
+      "wheezing",
+      "shortness of breath",
+      "chest tightness",
+      "coughing",
+      "difficulty breathing",
+      "rapid breathing",
+      "anxiety",
+      "fatigue"
+    ],
+    "tips": [
+      "Use inhaler exactly as prescribed",
+      "Identify and avoid known triggers (dust, pollen)",
+      "Practice breathing exercises daily",
+      "Keep rescue inhaler with you always",
+      "Monitor peak flow readings daily",
+      "Get annual flu vaccine",
+      "Keep home clean and dust-free"
+    ],
+    "diet": [
+      "Anti-inflammatory foods (berries, fish)",
+      "Vitamin D rich foods (eggs, fortified milk)",
+      "Magnesium-rich nuts and seeds",
+      "Avoid sulfites in wine and dried fruits",
+      "Fresh fruits and vegetables",
+      "Warm fluids to soothe airways",
+      "Ginger and turmeric for inflammation"
+    ],
+    "medicines": [
+      {
+        "name": "Salbutamol inhaler",
+        "link": "https://www.1mg.com/drugs/salbutamol-1494",
+        "price": "\u20b9180"
+      },
+      {
+        "name": "Budesonide inhaler",
+        "link": "https://www.1mg.com/drugs/budesonide-428",
+        "price": "\u20b9320"
+      },
+      {
+        "name": "Montelukast (10mg)",
+        "link": "https://www.1mg.com/drugs/montelukast-1089",
+        "price": "\u20b995"
+      },
+      {
+        "name": "Peak flow meter",
+        "link": "https://www.1mg.com/drugs/peak-flow-meter-5403",
+        "price": "\u20b9450"
+      }
+    ]
+  },
+  "Arthritis": {
+    "symptoms": [
+      "joint pain",
+      "stiffness",
+      "swelling",
+      "reduced motion",
+      "warm joints",
+      "fatigue",
+      "morning stiffness",
+      "joint deformity"
+    ],
+    "tips": [
+      "Gentle exercise like swimming or walking",
+      "Apply heat packs for stiffness, cold for swelling",
+      "Use assistive devices to reduce joint stress",
+      "Maintain healthy weight to reduce joint pressure",
+      "Rest affected joints when painful",
+      "Physical therapy exercises",
+      "Avoid repetitive movements"
+    ],
+    "diet": [
+      "Omega-3 fatty acids (salmon, sardines)",
+      "Anti-inflammatory spices (turmeric, ginger)",
+      "Calcium-rich foods (milk, yogurt)",
+      "Vitamin D supplements or sunlight",
+      "Colorful fruits and vegetables",
+      "Avoid processed and fried foods",
+      "Green tea for antioxidants"
+    ],
+    "medicines": [
+      {
+        "name": "Ibuprofen gel",
+        "link": "https://www.1mg.com/drugs/ibuprofen-gel-393",
+        "price": "\u20b985"
+      },
+      {
+        "name": "Glucosamine",
+        "link": "https://www.1mg.com/drugs/glucosamine-724",
+        "price": "\u20b9450"
+      },
+      {
+        "name": "Methylprednisolone",
+        "link": "https://www.1mg.com/drugs/methylprednisolone-1055",
+        "price": "\u20b9120"
+      },
+      {
+        "name": "Hot/cold pack",
+        "link": "https://www.1mg.com/drugs/hot-cold-pack-5404",
+        "price": "\u20b9299"
+      }
+    ]
+  },
+  "Gastroenteritis": {
+    "symptoms": [
+      "diarrhea",
+      "vomiting",
+      "nausea",
+      "stomach pain",
+      "fever",
+      "dehydration",
+      "loss of appetite",
+      "cramping"
+    ],
+    "tips": [
+      "Rest your digestive system completely",
+      "Stay hydrated with ORS solution",
+      "Eat bland foods only when ready",
+      "Wash hands frequently with soap",
+      "Avoid dairy products temporarily",
+      "Gradually reintroduce normal foods",
+      "Monitor for signs of dehydration"
+    ],
+    "diet": [
+      "BRAT diet (Bananas, Rice, Applesauce, Toast)",
+      "Clear broths and vegetable soups",
+      "Oral rehydration solution frequently",
+      "Ginger tea for nausea relief",
+      "Probiotic yogurt after recovery",
+      "Avoid spicy and oily foods",
+      "Crackers and plain biscuits"
+    ],
+    "medicines": [
+      {
+        "name": "ORS packets",
+        "link": "https://www.1mg.com/drugs/ors-1203",
+        "price": "\u20b925"
+      },
+      {
+        "name": "Loperamide",
+        "link": "https://www.1mg.com/drugs/loperamide-993",
+        "price": "\u20b940"
+      },
+      {
+        "name": "Zinc supplements",
+        "link": "https://www.1mg.com/drugs/zinc-1872",
+        "price": "\u20b990"
+      },
+      {
+        "name": "Probiotics",
+        "link": "https://www.1mg.com/drugs/probiotics-1380",
+        "price": "\u20b9220"
+      }
+    ]
+  },
+  "Anemia": {
+    "symptoms": [
+      "fatigue",
+      "weakness",
+      "pale skin",
+      "shortness of breath",
+      "dizziness",
+      "cold hands",
+      "headache",
+      "irregular heartbeat"
+    ],
+    "tips": [
+      "Take iron supplements with vitamin C for absorption",
+      "Eat iron-rich foods regularly",
+      "Avoid tea or coffee with meals (blocks iron)",
+      "Get enough sleep (7-8 hours)",
+      "Gentle exercise to improve circulation",
+      "Regular blood tests to monitor levels",
+      "Cook in iron cookware if possible"
+    ],
+    "diet": [
+      "Leafy green vegetables (spinach, kale)",
+      "Lean red meat in moderation",
+      "Beans and lentils (dal, chickpeas)",
+      "Iron-fortified cereals and grains",
+      "Citrus fruits for vitamin C",
+      "Dried fruits (raisins, apricots)",
+      "Nuts and seeds (pumpkin seeds)"
+    ],
+    "medicines": [
+      {
+        "name": "Ferrous sulfate",
+        "link": "https://www.1mg.com/drugs/ferrous-sulfate-621",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Folic acid",
+        "link": "https://www.1mg.com/drugs/folic-acid-650",
+        "price": "\u20b935"
+      },
+      {
+        "name": "Vitamin B12",
+        "link": "https://www.1mg.com/drugs/vitamin-b12-1781",
+        "price": "\u20b9120"
+      },
+      {
+        "name": "Iron cookware",
+        "link": "https://www.amazon.com/iron-cookware",
+        "price": "\u20b91500"
+      }
+    ]
+  },
+  "Thyroid Disorder": {
+    "symptoms": [
+      "weight changes",
+      "fatigue",
+      "temperature sensitivity",
+      "mood changes",
+      "hair changes",
+      "heart rate changes",
+      "sleep issues",
+      "dry skin"
+    ],
+    "tips": [
+      "Take medication at same time daily on empty stomach",
+      "Avoid calcium/iron supplements within 4 hours of meds",
+      "Manage stress through yoga or meditation",
+      "Regular thyroid function tests every 3-6 months",
+      "Monitor symptoms and report changes",
+      "Get adequate sleep (7-8 hours)",
+      "Exercise regularly but moderately"
+    ],
+    "diet": [
+      "Selenium-rich Brazil nuts (2-3 daily)",
+      "Zinc-rich foods (oysters, beef)",
+      "Avoid excess soy products",
+      "Iodized salt in moderation only",
+      "High fiber foods for digestion",
+      "Antioxidant-rich berries",
+      "Lean proteins for energy"
+    ],
+    "medicines": [
+      {
+        "name": "Levothyroxine",
+        "link": "https://www.1mg.com/drugs/levothyroxine-979",
+        "price": "\u20b965"
+      },
+      {
+        "name": "Methimazole",
+        "link": "https://www.1mg.com/drugs/methimazole-1053",
+        "price": "\u20b995"
+      },
+      {
+        "name": "Selenium supplements",
+        "link": "https://www.1mg.com/drugs/selenium-1519",
+        "price": "\u20b9280"
+      },
+      {
+        "name": "Thyroid test kit",
+        "link": "https://www.1mg.com/drugs/thyroid-test-5405",
+        "price": "\u20b9499"
+      }
+    ]
+  },
+  "Urinary Tract Infection": {
+    "symptoms": [
+      "burning urination",
+      "frequent urination",
+      "cloudy urine",
+      "pelvic pain",
+      "blood in urine",
+      "fever",
+      "urgency",
+      "strong odor"
+    ],
+    "tips": [
+      "Drink plenty of water (8-10 glasses daily)",
+      "Urinate frequently, don't hold it in",
+      "Wipe from front to back after toilet",
+      "Avoid irritating products (spermicides)",
+      "Cranberry supplements may help prevent",
+      "Empty bladder before and after intercourse",
+      "Wear cotton underwear"
+    ],
+    "diet": [
+      "Cranberry juice (unsweetened)",
+      "Vitamin C rich foods (oranges, kiwi)",
+      "Probiotic yogurt for good bacteria",
+      "Water with lemon throughout day",
+      "Avoid caffeine and alcohol",
+      "Garlic for antimicrobial properties",
+      "Fresh vegetables and fruits"
+    ],
+    "medicines": [
+      {
+        "name": "Nitrofurantoin",
+        "link": "https://www.1mg.com/drugs/nitrofurantoin-1155",
+        "price": "\u20b9120"
+      },
+      {
+        "name": "Ciprofloxacin",
+        "link": "https://www.1mg.com/drugs/ciprofloxacin-487",
+        "price": "\u20b995"
+      },
+      {
+        "name": "Urinary analgesic",
+        "link": "https://www.1mg.com/drugs/phenazopyridine-1275",
+        "price": "\u20b975"
+      },
+      {
+        "name": "Cranberry capsules",
+        "link": "https://www.1mg.com/drugs/cranberry-5406",
+        "price": "\u20b9350"
+      }
+    ]
+  },
+  "Acid Reflux": {
+    "symptoms": [
+      "heartburn",
+      "chest pain",
+      "regurgitation",
+      "difficulty swallowing",
+      "chronic cough",
+      "hoarseness",
+      "nausea",
+      "burping"
+    ],
+    "tips": [
+      "Eat small, frequent meals instead of large ones",
+      "Don't lie down for 3 hours after eating",
+      "Elevate head of bed by 6-8 inches",
+      "Avoid tight clothing around waist",
+      "Lose weight if overweight",
+      "Quit smoking and limit alcohol",
+      "Chew food thoroughly and eat slowly"
+    ],
+    "diet": [
+      "Avoid spicy and fatty foods",
+      "Limit citrus fruits and tomatoes",
+      "Avoid peppermint and chocolate",
+      "Choose lean proteins (chicken, fish)",
+      "Eat non-citrus fruits (bananas, melons)",
+      "Whole grains like oatmeal",
+      "Ginger tea for soothing",
+      "Alkaline water"
+    ],
+    "medicines": [
+      {
+        "name": "Omeprazole (20mg)",
+        "link": "https://www.1mg.com/drugs/omeprazole-1187",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Ranitidine (150mg)",
+        "link": "https://www.1mg.com/drugs/ranitidine-1420",
+        "price": "\u20b930"
+      },
+      {
+        "name": "Antacid syrup",
+        "link": "https://www.1mg.com/drugs/antacid-5407",
+        "price": "\u20b955"
+      },
+      {
+        "name": "Gaviscon",
+        "link": "https://www.1mg.com/drugs/gaviscon-5408",
+        "price": "\u20b995"
+      }
+    ]
+  },
+  "Allergic Rhinitis": {
+    "symptoms": [
+      "sneezing",
+      "runny nose",
+      "itchy eyes",
+      "nasal congestion",
+      "watery eyes",
+      "itchy throat",
+      "fatigue",
+      "headache"
+    ],
+    "tips": [
+      "Avoid known allergens (pollen, dust, pet dander)",
+      "Use air purifier at home",
+      "Keep windows closed during high pollen",
+      "Wash bedding in hot water weekly",
+      "Shower after being outdoors",
+      "Wear mask during cleaning",
+      "Use saline nasal rinse daily"
+    ],
+    "diet": [
+      "Anti-inflammatory foods (salmon, walnuts)",
+      "Local honey may help build tolerance",
+      "Vitamin C rich foods",
+      "Quercetin-rich foods (onions, apples)",
+      "Probiotic foods for immunity",
+      "Stay hydrated with water",
+      "Avoid foods you're allergic to"
+    ],
+    "medicines": [
+      {
+        "name": "Cetirizine (10mg)",
+        "link": "https://www.1mg.com/drugs/cetirizine-105",
+        "price": "\u20b925"
+      },
+      {
+        "name": "Levocetirizine",
+        "link": "https://www.1mg.com/drugs/levocetirizine-976",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Nasal spray",
+        "link": "https://www.1mg.com/drugs/fluticasone-5409",
+        "price": "\u20b9220"
+      },
+      {
+        "name": "Eye drops",
+        "link": "https://www.1mg.com/drugs/olopatadine-5410",
+        "price": "\u20b9150"
+      }
+    ]
+  },
+  "Bronchitis": {
+    "symptoms": [
+      "persistent cough",
+      "mucus production",
+      "fatigue",
+      "shortness of breath",
+      "chest discomfort",
+      "fever",
+      "chills",
+      "wheezing"
+    ],
+    "tips": [
+      "Get plenty of rest to recover",
+      "Use humidifier to loosen mucus",
+      "Drink warm fluids throughout day",
+      "Avoid smoke and lung irritants",
+      "Practice deep breathing exercises",
+      "Elevate head while sleeping",
+      "Get vaccinated against flu and pneumonia"
+    ],
+    "diet": [
+      "Warm soups and broths",
+      "Honey in warm water or tea",
+      "Ginger and turmeric tea",
+      "Garlic for antimicrobial effects",
+      "Vitamin C rich fruits",
+      "Protein-rich foods for healing",
+      "Avoid dairy if it thickens mucus"
+    ],
+    "medicines": [
+      {
+        "name": "Amoxicillin",
+        "link": "https://www.1mg.com/drugs/amoxicillin-89",
+        "price": "\u20b965"
+      },
+      {
+        "name": "Cough expectorant",
+        "link": "https://www.1mg.com/drugs/ambroxol-5411",
+        "price": "\u20b945"
+      },
+      {
+        "name": "Inhaler if needed",
+        "link": "https://www.1mg.com/drugs/albuterol-5412",
+        "price": "\u20b9180"
+      },
+      {
+        "name": "Steam vaporizer",
+        "link": "https://www.amazon.com/vaporizer",
+        "price": "\u20b91200"
+      }
+    ]
+  },
+  "Pneumonia": {
+    "symptoms": [
+      "high fever",
+      "productive cough",
+      "chest pain",
+      "shortness of breath",
+      "fatigue",
+      "chills",
+      "nausea",
+      "confusion in elderly"
+    ],
+    "tips": [
+      "Seek immediate medical attention",
+      "Complete full course of antibiotics",
+      "Get plenty of bed rest",
+      "Use cool-mist humidifier",
+      "Practice breathing exercises",
+      "Avoid smoking and secondhand smoke",
+      "Get pneumococcal vaccine after recovery"
+    ],
+    "diet": [
+      "High protein foods for recovery",
+      "Warm soups and broths",
+      "Vitamin C rich fruits",
+      "Zinc-rich foods (nuts, seeds)",
+      "Stay hydrated with water",
+      "Soft, easy-to-eat foods",
+      "Avoid dairy if it increases mucus"
+    ],
+    "medicines": [
+      {
+        "name": "Azithromycin",
+        "link": "https://www.1mg.com/drugs/azithromycin-201",
+        "price": "\u20b9120"
+      },
+      {
+        "name": "Levofloxacin",
+        "link": "https://www.1mg.com/drugs/levofloxacin-977",
+        "price": "\u20b9150"
+      },
+      {
+        "name": "Cough syrup",
+        "link": "https://www.1mg.com/drugs/cough-syrup-5413",
+        "price": "\u20b985"
+      },
+      {
+        "name": "Pulse oximeter",
+        "link": "https://www.1mg.com/drugs/pulse-oximeter-5414",
+        "price": "\u20b91800"
+      }
+    ]
+  }
+}
